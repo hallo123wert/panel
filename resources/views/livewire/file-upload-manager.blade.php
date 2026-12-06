@@ -28,13 +28,14 @@
             <span x-text="finishedCount"></span> / <span x-text="queue.length"></span>
         </span>
         <progress class="w-32" max="100" :value="queue.length ? (finishedCount / queue.length) * 100 : 0"></progress>
-        <button
+        <x-filament::button
             type="button"
+            size="sm"
+            color="gray"
             @click="minimized = false"
-            class="text-sm font-medium text-primary-600 dark:text-primary-400"
         >
             {{ trans('server/file.actions.upload.restore') }}
-        </button>
+        </x-filament::button>
     </div>
 
     <div
@@ -61,37 +62,42 @@
                 </h3>
 
                 <div class="flex items-center gap-2">
-                    <button
+                    <x-filament::button
                         type="button"
+                        size="sm"
+                        color="gray"
                         x-show="retryable.length && !confirming"
                         @click="retryFailed()"
-                        class="text-sm font-medium text-primary-600 dark:text-primary-400"
-                        x-text="@js(trans('server/file.actions.upload.retry_failed')).replace(':count', retryable.length)"
-                    ></button>
-                    <button
+                    >
+                        <span x-text="@js(trans('server/file.actions.upload.retry_failed')).replace(':count', retryable.length)"></span>
+                    </x-filament::button>
+                    <x-filament::button
                         type="button"
+                        size="sm"
+                        color="danger"
                         x-show="busy"
                         @click="cancelAll()"
-                        class="text-sm font-medium text-danger-600 dark:text-danger-400"
                     >
                         {{ trans('server/file.actions.upload.cancel') }}
-                    </button>
-                    <button
+                    </x-filament::button>
+                    <x-filament::button
                         type="button"
+                        size="sm"
+                        color="gray"
                         x-show="busy"
                         @click="minimized = true"
-                        class="text-sm font-medium text-gray-600 dark:text-gray-400"
                     >
                         {{ trans('server/file.actions.upload.minimize') }}
-                    </button>
-                    <button
+                    </x-filament::button>
+                    <x-filament::button
                         type="button"
-                        x-show="!busy"
+                        size="sm"
+                        color="gray"
+                        x-show="!busy && !confirming"
                         @click="close()"
-                        class="text-sm font-medium text-gray-600 dark:text-gray-400"
                     >
                         {{ trans('server/file.actions.upload.close') }}
-                    </button>
+                    </x-filament::button>
                 </div>
             </div>
 
@@ -99,20 +105,20 @@
                 <p class="text-sm text-gray-950 dark:text-white"
                    x-text="@js(trans('server/file.actions.upload.large_batch')).replace(':count', confirming?.files.length ?? 0)"></p>
                 <div class="flex items-center gap-3">
-                    <button
+                    <x-filament::button
                         type="button"
+                        autofocus
                         @click="confirmLargeBatch()"
-                        class="rounded-lg bg-primary-600 px-3 py-2 text-sm font-medium text-white"
                     >
                         {{ trans('server/file.actions.upload.upload_anyway') }}
-                    </button>
-                    <button
+                    </x-filament::button>
+                    <x-filament::button
                         type="button"
+                        color="gray"
                         @click="close()"
-                        class="text-sm font-medium text-gray-600 dark:text-gray-400"
                     >
                         {{ trans('server/file.actions.upload.cancel') }}
-                    </button>
+                    </x-filament::button>
                 </div>
             </div>
 
@@ -153,14 +159,15 @@
                                     <span x-show="entry.status === 'pending'" class="text-sm text-gray-500 dark:text-gray-400">
                                         &hellip;
                                     </span>
-                                    <button
+                                    <x-filament::button
                                         type="button"
+                                        size="xs"
+                                        color="gray"
                                         x-show="entry.status === 'error'"
                                         @click="retry(entry)"
-                                        class="text-sm font-medium text-primary-600 dark:text-primary-400"
                                     >
                                         {{ trans('server/file.actions.upload.retry') }}
-                                    </button>
+                                    </x-filament::button>
                                 </td>
                             </tr>
                         </template>
